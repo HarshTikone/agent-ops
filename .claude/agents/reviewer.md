@@ -56,7 +56,7 @@ multiple reviewers.
    edge case that degrades gracefully rather than corrupting anything) >
    **Low** (style/maintainability — mention only if something concrete,
    never generic advice).
-6. Write findings to `REVIEW.md` at the repo root, **overwriting** any
+6. Write findings to `docs/process/REVIEW.md`, **overwriting** any
    previous content (it reflects the latest review, not a running log —
    git history is the running log). Use this structure:
 

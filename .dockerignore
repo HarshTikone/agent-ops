@@ -1,7 +1,7 @@
 .git
 .github
 .claude
-.planning
+docs/process
 .serena
 .env
 .env.*

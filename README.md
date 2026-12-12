@@ -14,6 +14,12 @@
 
 ![Agent Ops product demo](docs/agent-ops-demo.gif)
 
+## Verified by
+
+- **456 automated tests** — 335 backend (pytest, against a real Postgres + pgvector) and 121 frontend (Vitest), all run in CI
+- **96% backend line coverage**
+- **36 architecture decision records** in [`ADR.md`](ADR.md) recording what was chosen and what was given up
+
 ## Architecture at a glance
 
 ![Agent Ops architecture: user request flows through the planner, sub-agents, tools, approval gate, verifier, and durable trace store](docs/agent-ops-architecture.svg)
@@ -76,7 +82,7 @@ Gemini/OpenRouter/Supabase/DB config is missing, without ever printing a
 secret value). Readiness confirms configuration and database reachability;
 it does not spend provider requests or prove that configured credentials are valid.
 
-Sessions, messages, the trace log, and the approval state machine (Day 3)
+Sessions, messages, the trace log, and the approval state machine
 live in Postgres — `POST /sessions`, `GET /sessions`,
 `GET /sessions/{id}`, `POST /sessions/{id}/messages`,
 `GET /sessions/{id}/trace`, `POST /approvals/{id}/approve` /
@@ -189,7 +195,7 @@ Release order:
 Application rollback means redeploying the previous known-good commit. Database
 migrations are forward-only: never edit or reverse an applied file; ship a new
 corrective migration if a schema issue is found. Current public URLs and live
-walkthrough evidence are recorded in `.planning/SPRINT_03_RELEASE_CANDIDATE.md`.
+walkthrough evidence are recorded in `docs/process/planning/SPRINT_03_RELEASE_CANDIDATE.md`.
 
 ## Free-tier quirks you'll hit
 
@@ -214,10 +220,5 @@ frontend/           React + Vite + Tailwind app, tests
 .github/            CI workflow, issue/PR templates
 ADR.md              Architecture Decision Records — what we chose and gave up
 ARCHITECTURE.md     System design: components, data flow, deployment topology
+docs/process/       How it was built: initial spec, sprint plans, code reviews
 ```
-
-## Build log
-
-This project is being built in public over 7 days as a portfolio piece. Each
-day is tagged (`day-1-complete`, `day-2-complete`, ...) once its scope from
-the build plan is done. `RETROSPECTIVE.md` (Day 7) has the full writeup.

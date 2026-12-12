@@ -12,4 +12,4 @@ Which day's scope (Section 3 of the build plan) does this belong to?
 - [ ] No secrets in the diff (`.env` never committed)
 - [ ] If this changes a stack/architecture decision, ADR.md was updated
 - [ ] If this touches a deploy-triggering path, the reviewer subagent gate
-      (REVIEW.md) was run before merge
+      (docs/process/REVIEW.md) was run before merge
